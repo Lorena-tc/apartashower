@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nata &amp; Josh 🎉</title>
+<meta property="og:title" content="Despedida de Solteros - Nata & Josh"/>
+<meta property="og:description" content="¡Nos vamos a casar! Acompáñanos en nuestra despedida de solteros tipo ApartaShower 🏠🎉"/>
+<meta property="og:image" content="https://nimble-mandazi-66368b.netlify.app/og-image.jpg"/>
+<meta property="og:type" content="website"/>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Fredoka:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet"/>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:100%; overflow-x:hidden; }
+  body { font-family:"Fredoka", sans-serif; background:#1a1033; color:#fff5e8; }
+
+  #intro {
+    position:fixed; inset:0; background:radial-gradient(circle at 50% 30%, #ff5da2 0%, #6b2bd6 45%, #1a1033 100%);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    z-index:9999; cursor:pointer; gap:1.2rem; text-align:center; padding:1.5rem;
+  }
+  #intro .sobre { font-size:4.5rem; animation:flotar 2s ease-in-out infinite; filter:drop-shadow(0 0 25px #ffe17d); }
+  @keyframes flotar { 0%,100%{transform:translateY(0) rotate(-4deg)} 50%{transform:translateY(-14px) rotate(4deg)} }
+  #intro h2 { font-family:"Baloo 2",sans-serif; font-weight:800; font-size:2.6rem; color:#ffe17d; text-shadow:0 3px 0 #ff5da2; letter-spacing:0.02em; }
+  #intro .subtexto { font-family:"Caveat",cursive; font-weight:700; font-size:1.4rem; color:#fff; max-width:300px; line-height:1.4; }
+  #intro p.toca { font-size:0.8rem; color:#ffe17d; letter-spacing:0.25em; animation:pulso 1.4s ease-in-out infinite; font-weight:600; }
+  @keyframes pulso { 0%,100%{opacity:0.4} 50%{opacity:1} }
+  #intro.oculto { display:none; }
+
+  .confeti { position:fixed; top:-30px; animation:caer linear infinite; pointer-events:none; z-index:5; }
+  @keyframes caer {
+    0%{transform:translateY(-30px) rotate(0deg) translateX(0);opacity:0.9}
+    50%{transform:translateY(50vh) rotate(180deg) translateX(20px)}
+    100%{transform:translateY(110vh) rotate(360deg) translateX(-15px);opacity:0}
+  }
+
+  .hero { position:relative; width:100%; height:100vh; overflow:hidden; background:#1a1033; }
+  .hero img { width:100%; height:100%; object-fit:cover; object-position:center 25%; filter:brightness(0.65) saturate(1.1); }
+  .hero-overlay {
+    position:absolute; inset:0;
+    background:linear-gradient(to bottom, rgba(26,16,51,0.35) 0%, rgba(26,16,51,0.55) 55%, rgba(26,16,51,0.95) 100%);
+    display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
+    padding-bottom:3rem; text-align:center; gap:0.7rem; padding-left:1.2rem; padding-right:1.2rem;
+  }
+  .hero-tag { font-size:0.75rem; letter-spacing:0.35em; color:#ffe17d; text-transform:uppercase; font-weight:700; background:rgba(255,93,162,0.25); padding:0.35rem 1rem; border-radius:2rem; border:1px solid #ffe17d; }
+  .hero-nombres { font-family:"Baloo 2",sans-serif; font-weight:800; font-size:3.6rem; color:#fff; text-shadow:0 4px 0 #ff5da2, 0 6px 20px rgba(0,0,0,0.4); line-height:1.05; }
+  .hero-sub { font-family:"Caveat",cursive; font-weight:700; font-size:1.5rem; color:#ffe17d; max-width:300px; line-height:1.4; }
+
+  .linea { width:60px; height:4px; background:#ff5da2; margin:0 auto; border-radius:4px; }
+
+  .countdown-section { background:#23154a; padding:3rem 1.5rem; text-align:center; border-top:3px dashed #ff5da2; }
+  .cd-titulo { font-family:"Baloo 2",sans-serif; font-size:0.85rem; letter-spacing:0.3em; color:#ffe17d; text-transform:uppercase; margin-bottom:1.5rem; font-weight:700; }
+  .countdown { display:flex; justify-content:center; align-items:flex-start; gap:0.5rem; }
+  .cd-item { display:flex; flex-direction:column; align-items:center; min-width:62px; background:#341c63; border-radius:1rem; padding:0.8rem 0.4rem; border:2px solid #ff5da2; }
+  .cd-num { font-family:"Baloo 2",sans-serif; font-weight:800; font-size:2.4rem; color:#fff; line-height:1; }
+  .cd-label { font-size:0.62rem; color:#ffe17d; letter-spacing:0.1em; text-transform:uppercase; margin-top:0.3rem; font-weight:600; }
+
+  .mensaje-section { background:#1a1033; padding:4rem 2rem; text-align:center; }
+  .mensaje-section h3 { font-family:"Baloo 2",sans-serif; font-weight:800; font-size:2.2rem; color:#ffe17d; margin:1rem 0; }
+  .mensaje-section p { font-family:"Fredoka",sans-serif; color:#e6d9ff; font-size:1.05rem; line-height:1.8; max-width:340px; margin:0 auto; }
+
+  .nota-section { background:linear-gradient(160deg,#341c63,#23154a); padding:3rem 1.5rem; border-top:3px dashed #ffe17d; border-bottom:3px dashed #ffe17d; }
+  .nota-box { max-width:420px; margin:0 auto; text-align:center; }
+  .nota-box h3 { font-family:"Baloo 2",sans-serif; font-weight:800; font-size:1.9rem; color:#ff5da2; margin-bottom:0.8rem; }
+  .nota-box .tag { display:inline-block; background:#ffe17d; color:#1a1033; font-weight:700; font-size:0.7rem; letter-spacing:0.15em; padding:0.3rem 0.9rem; border-radius:2rem; margin-bottom:1rem; text-transform:uppercase; }
+  .nota-box p { font-size:0.98rem; line-height:1.7; color:#fff5e8; margin-bottom:1rem; }
+  .nota-box .ejemplo { font-family:"Caveat",cursive; font-weight:700; font-size:1.3rem; color:#ffe17d; margin:1rem 0; }
+  .tematica-img { width:100%; border-radius:1rem; margin:1.2rem 0; border:3px solid #ff5da2; }
+  .competencia { background:#1a1033; border:2px solid #ffe17d; border-radius:1rem; padding:1rem; margin-top:1.2rem; text-align:left; }
+  .competencia p { margin-bottom:0; font-size:0.92rem; }
+  .competencia .ico { font-size:1.4rem; margin-right:0.4rem; }
+
+  .fotos-section { background:#23154a; padding:3rem 0 2.5rem; }
+  .fotos-titulo { font-family:"Baloo 2",sans-serif; font-weight:800; font-size:2rem; color:#ffe17d; text-align:center; margin-bottom:1.5rem; }
+  .carrusel { position:relative; width:100%; overflow:hidden; }
+  .carrusel-track { display:flex; transition:transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94); }
+  .carrusel-slide { min-width:100%; padding:0 1.2rem; }
+  .carrusel-slide img { width:100%; max-height:70vh; object-fit:contain; border-radius:1rem; border:3px solid #ff5da2; }
+  .carrusel-nav { display:flex; justify-content:center; gap:0.5rem; margin-top:1.2rem; }
+  .cdot { width:9px; height:9px; border-radius:50%; background:#4a2d7a; cursor:pointer; transition:background 0.3s; }
+  .cdot.on { background:#ffe17d; }
+  .flechas { display:flex; justify-content:space-between; padding:0 1.2rem; margin-top:0.8rem; }
+  .flecha { background:#ff5da2; border:none; color:#fff; width:40px; height:40px; border-radius:50%; font-size:1.1rem; cursor:pointer; display:flex; align-items:center; justify-content:center; font-weight:700; }
+
+  .detalles-section { background:#1a1033; padding:4rem 1.5rem; text-align:center; border-top:3px dashed #ff5da2; }
+  .detalles-section h3 { font-family:"Baloo 2",sans-serif; font-weight:800; font-size:2rem; color:#ffe17d; margin:1rem 0 2rem; }
+  .det-item { display:flex; align-items:center; gap:1.2rem; background:#341c63; border:2px solid #ff5da2; border-radius:1.1rem; padding:1.2rem 1.5rem; margin-bottom:0.9rem; max-width:370px; margin-left:auto; margin-right:auto; text-align:left; }
+  .det-icon { font-size:1.9rem; flex-shrink:0; }
+  .det-label { display:block; font-size:0.62rem; color:#ffe17d; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:0.2rem; font-weight:700; }
+  .det-val { font-family:"Fredoka",sans-serif; font-size:1.05rem; color:#fff5e8; font-weight:500; }
+  .mapa-btn { display:inline-block; margin-top:0.8rem; background:#ffe17d; color:#1a1033; text-decoration:none; padding:0.55rem 1.4rem; border-radius:2rem; font-weight:700; font-size:0.78rem; letter-spacing:0.05em; }
+
+  .regalo-section { background:#23154a; padding:4rem 2rem; text-align:center; border-top:3px dashed #ffe17d; }
+  .regalo-section h3 { font-family:"Baloo 2",sans-serif; font-weight:800; font-size:2rem; color:#ff5da2; margin:1rem 0; }
+  .regalo-section p { font-family:"Fredoka",sans-serif; color:#e6d9ff; font-size:1rem; line-height:1.8; max-width:310px; margin:0 auto 1.2rem; }
+  .btn-reg { display:inline-block; background:#ff5da2; color:#fff; text-decoration:none; border:none; border-radius:3rem; padding:0.9rem 2.5rem; font-size:0.85rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; box-shadow:0 6px 0 #b8316d; }
+
+  .cierre-section { background:#1a1033; padding:5rem 2rem; text-align:center; border-top:3px dashed #ff5da2; }
+  .cierre-section h2 { font-family:"Baloo 2",sans-serif; font-weight:800; font-size:2.6rem; color:#ffe17d; margin-bottom:0.5rem; }
+  .cierre-section p { font-family:"Caveat",cursive; font-weight:700; color:#e6d9ff; font-size:1.2rem; }
+  .cierre-emoji { font-size:2.2rem; margin-top:1.5rem; }
+
+  #yt-frame { position:fixed; top:-9999px; left:-9999px; width:1px; height:1px; }
+</style>
+</head>
+<body>
+
+<div id="confeti-cont"></div>
+
+<iframe id="yt-frame"
+  src="https://www.youtube.com/embed/44kityInDvM?enablejsapi=1&autoplay=0&controls=0&loop=1&playlist=44kityInDvM"
+  allow="autoplay" style="display:none"></iframe>
+
+<div id="intro" onclick="iniciar()">
+  <div class="sobre">🏠🎉</div>
+  <h2>Nata &amp; Josh</h2>
+  <p class="subtexto">¡Su última fiesta de solteros! Una tarde llena de risas, sorpresas y mucho amor 💕</p>
+  <p class="toca">✦ TOCA PARA ABRIR ✦</p>
+</div>
+
+<div id="contenido" style="display:none;">
+
+  <section class="hero">
+    <img src="assets/foto1.jpg" alt="Nata y Josh"/>
+    <div class="hero-overlay">
+      <span class="hero-tag">Despedida de Solteros</span>
+      <h1 class="hero-nombres">Nata &amp; Josh</h1>
+      <p class="hero-sub">¡Nos casamos pronto y queremos celebrarlo contigo! 🎊</p>
+    </div>
+  </section>
+
+  <section class="countdown-section">
+    <div class="cd-titulo">✦ Faltan ✦</div>
+    <div class="countdown">
+      <div class="cd-item"><span class="cd-num" id="dias">00</span><span class="cd-label">días</span></div>
+      <div class="cd-item"><span class="cd-num" id="horas">00</span><span class="cd-label">horas</span></div>
+      <div class="cd-item"><span class="cd-num" id="minutos">00</span><span class="cd-label">min</span></div>
+      <div class="cd-item"><span class="cd-num" id="segundos">00</span><span class="cd-label">seg</span></div>
+    </div>
+  </section>
+
+  <section class="mensaje-section">
+    <div class="linea"></div>
+    <h3>Un momento especial</h3>
+    <p>Queremos cerrar esta hermosa etapa del noviazgo por todo lo alto y qué mejor manera de hacerlo que construyendo nuestro nuevo hogar de la mano de las personas que amamos y que han sido parte de esta gran historia.</p>
+    <div class="linea" style="margin-top:1.5rem;"></div>
+  </section>
+
+  <section class="nota-section">
+    <div class="nota-box">
+      <span class="tag">¡Importante!</span>
+      <h3>🏠 Temática: En casa</h3>
+      <p>¡Disfrutaremos de este momento con una gran temática, así que ven vestido como si estuvieras en casa! 🛌🧖‍♀️🍳</p>
+      <p><em>La participación no es obligatoria, pero agradecemos mucho tu entusiasmo — y habrá un premio especial para la familia más Cool. 🏆</em></p>
+
+      <img src="assets/foto2.jpg" alt="Ideas de temática" class="tematica-img"/>
+      <div class="competencia">
+
+        <p style="margin-top:0.6rem;"><span class="ico">🎮</span>Además jugaremos y habrá más sorpresas durante la tarde. ¡No te lo puedes perder!</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fotos-section">
+    <h3 class="fotos-titulo">Nuestra historia 💕</h3>
+    <div class="carrusel">
+      <div class="carrusel-track" id="track">
+        <div class="carrusel-slide"><img src="assets/foto0.jpg" alt="foto"/></div>
+        <div class="carrusel-slide"><img src="assets/foto3.jpg" alt="foto"/></div>
+        <div class="carrusel-slide"><img src="assets/foto4.jpg" alt="foto"/></div>
+        <div class="carrusel-slide"><img src="assets/foto5.jpg" alt="foto"/></div>
+        <div class="carrusel-slide"><img src="assets/foto6.jpg" alt="foto"/></div>
+      </div>
+    </div>
+    <div class="flechas">
+      <button class="flecha" onclick="cambiar(-1)">&#8592;</button>
+      <button class="flecha" onclick="cambiar(1)">&#8594;</button>
+    </div>
+    <div class="carrusel-nav">
+      <div class="cdot on" onclick="ir(0)"></div>
+      <div class="cdot" onclick="ir(1)"></div>
+      <div class="cdot" onclick="ir(2)"></div>
+      <div class="cdot" onclick="ir(3)"></div>
+      <div class="cdot" onclick="ir(4)"></div>
+    </div>
+  </section>
+
+  <section class="detalles-section">
+    <div class="linea"></div>
+    <h3>Gran celebración 🎉</h3>
+    <div class="det-item">
+      <div class="det-icon">📅</div>
+      <div><span class="det-label">Fecha</span><span class="det-val">Viernes, 7 de Agosto de 2026</span></div>
+    </div>
+    <div class="det-item">
+      <div class="det-icon">🕒</div>
+      <div><span class="det-label">Hora</span><span class="det-val">3:00 p.m.</span></div>
+    </div>
+    <div class="det-item">
+      <div class="det-icon">📍</div>
+      <div><span class="det-label">Lugar</span><span class="det-val">Junta de Acción Comunal<br/>Urbanización Américas Occidental<br/>Av. Calle 5A #72A-20</span></div>
+    </div>
+    <a class="mapa-btn" href="https://www.google.com/maps/search/?api=1&query=Junta+de+Accion+Comunal+Urbanizacion+Americas+Occidental+Av+Calle+5A+72A-20" target="_blank">📍 Ver en el mapa</a>
+    <div class="linea" style="margin-top:2rem;"></div>
+  </section>
+
+  <section class="regalo-section">
+    <div class="linea"></div>
+    <h3>Lista de regalos 🎁</h3>
+    <p>Hemos preparado una lista de ideas y sugerimos colores tierra, blanco y negro.</p>
+    <a href="https://nimble-mandazi-66368b.netlify.app" target="_blank" class="btn-reg">🎁 Ver lista de regalos</a>
+    <div class="linea" style="margin-top:2rem;"></div>
+  </section>
+
+  <section class="cierre-section">
+    <div class="linea"></div>
+    <h2>¡Te esperamos! 🥳</h2>
+    <p>Con amor, Nata &amp; Josh</p>
+    <div class="cierre-emoji">🏠💍🎉</div>
+  </section>
+
+</div>
+
+<script>
+  function tick() {
+    const d = new Date("2026-08-07T15:00:00") - new Date();
+    if (d <= 0) return;
+    document.getElementById("dias").textContent = String(Math.floor(d/86400000)).padStart(2,"0");
+    document.getElementById("horas").textContent = String(Math.floor((d%86400000)/3600000)).padStart(2,"0");
+    document.getElementById("minutos").textContent = String(Math.floor((d%3600000)/60000)).padStart(2,"0");
+    document.getElementById("segundos").textContent = String(Math.floor((d%60000)/1000)).padStart(2,"0");
+  }
+  tick(); setInterval(tick, 1000);
+
+  let s = 0;
+  function cambiar(dir) { s=(s+dir+5)%5; mover(); }
+  function ir(i) { s=i; mover(); }
+  function mover() {
+    document.getElementById("track").style.transform="translateX(-"+(s*100)+"%)";
+    document.querySelectorAll(".cdot").forEach((d,i)=>d.classList.toggle("on",i===s));
+  }
+
+  const em=["🧻","🫧","🎉","✨","🧼"];
+  for(let i=0;i<16;i++){
+    const p=document.createElement("div");
+    p.className="confeti";
+    p.textContent=em[i%em.length];
+    p.style.cssText="left:"+(Math.random()*100)+"vw;font-size:"+(Math.random()*1+0.8)+"rem;animation-duration:"+(Math.random()*7+6)+"s;animation-delay:"+(Math.random()*6)+"s";
+    document.getElementById("confeti-cont").appendChild(p);
+  }
+
+  function iniciar() {
+    document.getElementById("intro").classList.add("oculto");
+    document.getElementById("contenido").style.display="block";
+    const frame = document.getElementById("yt-frame");
+    frame.contentWindow.postMessage(JSON.stringify({event:"command",func:"playVideo",args:[]}), "*");
+  }
+</script>
+
+</body>
+</html>
